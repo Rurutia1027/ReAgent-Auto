@@ -1,0 +1,19 @@
+{
+    "name": "ragent-frontend-auto",
+    "private": true,
+    "version": "0.1.0",
+    "description": "Playwright end-to-end tests for the Ragent frontend",
+    "scripts": {
+      "test": "playwright test",
+      "test:headed": "playwright test --headed",
+      "test:ui": "playwright test --ui",
+      "report": "playwright show-report",
+      "typecheck": "tsc --noEmit"
+    },
+    "devDependencies": {
+      "@playwright/test": "^1.57.0",
+      "@types/node": "^22.5.5",
+      "typescript": "^5.5.4"
+    }
+  }
+  

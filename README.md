@@ -54,7 +54,7 @@ Current screenshot and recording settings stay explicit:
 
 - `screenshot: "only-on-failure"`
 - `trace: "on-first-retry"`
-- `video: "off"`
+- `video: "on"`
 
 ## Fixtures
 
@@ -95,14 +95,19 @@ Override `BASE_URL`, `API_BASE_URL`, `E2E_USERNAME`, or `E2E_PASSWORD` in `.env`
 
 ## Run
 
+The frontend and backend must already be running. Full command notes live in [`docs/running-tests.md`](docs/running-tests.md).
+
 ```bash
 npm test
-npm run test:api
-npm run test:e2e
-npm run test:headed
-npm run test:ui
+npx playwright test tests/api
+npx playwright test tests/e2e
+npm run test:headed -- tests/e2e
+npm run test:ui -- tests/e2e
+npx playwright test tests/e2e --trace on
 npm run report
 ```
+
+Video recording is enabled in `playwright.config.ts` with `video: "on"`. This Playwright CLI has no `--video` flag. After a run, open `npm run report` and click a test to play its recording.
 
 ## CI pipeline
 
@@ -147,6 +152,7 @@ The target frontend and backend must already be running before the test steps. T
 - `pages/login.page.ts` — login page object
 - `tests/api/auth.spec.ts` — auth API specs
 - `tests/e2e/login.spec.ts` — login e2e specs
-- `playwright.config.ts` — `api` and `e2e` projects, HTML reporter, explicit `trace` / `screenshot` / `video` (`video` is currently `off`)
+- `playwright.config.ts` — Chromium project, HTML reporter, explicit `trace` / `screenshot` / `video` (`video` is currently `on`)
+- `docs/running-tests.md` — local commands for API, e2e, headed runs, traces, video, and the HTML report
 - `.github/workflows/playwright.yml` — standalone CI for ReAgent-Auto
 - `fixtures/` — planned home for scenario datasets
