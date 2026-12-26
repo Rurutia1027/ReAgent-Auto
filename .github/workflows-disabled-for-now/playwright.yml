@@ -1,0 +1,85 @@
+name: Playwright API and E2E
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: Deployed ReAgent-Frontend URL
+        required: false
+      api_base_url:
+        description: Deployed ReAgent-Backend API URL
+        required: false
+
+jobs:
+  automation:
+    name: API and E2E
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CI: true
+      BASE_URL: ${{ inputs.base_url || vars.BASE_URL }}
+      API_BASE_URL: ${{ inputs.api_base_url || vars.API_BASE_URL }}
+      E2E_USERNAME: ${{ secrets.E2E_USERNAME }}
+      E2E_PASSWORD: ${{ secrets.E2E_PASSWORD }}
+
+    steps:
+      - name: Check out ReAgent-Auto
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Require decoupled environment URLs
+        run: |
+          if [ -z "${BASE_URL}" ]; then
+            echo "BASE_URL is required. Point it at a running ReAgent-Frontend deployment."
+            exit 1
+          fi
+          if [ -z "${API_BASE_URL}" ]; then
+            echo "API_BASE_URL is required. Point it at a running ReAgent-Backend deployment."
+            exit 1
+          fi
+          if [ -z "${E2E_USERNAME}" ] || [ -z "${E2E_PASSWORD}" ]; then
+            echo "E2E_USERNAME and E2E_PASSWORD secrets are required."
+            exit 1
+          fi
+
+      - name: Check frontend and backend are reachable
+        run: |
+          curl --fail --silent --show-error --max-time 15 "${BASE_URL}" > /dev/null
+          curl --fail --silent --show-error --max-time 15 \
+            -H "Content-Type: application/json" \
+            -d "{\"username\":\"${E2E_USERNAME}\",\"password\":\"${E2E_PASSWORD}\"}" \
+            "${API_BASE_URL%/}/auth/login" > /dev/null
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run API tests
+        run: npm run test:api
+
+      - name: Run E2E tests
+        run: npm run test:e2e
+
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
