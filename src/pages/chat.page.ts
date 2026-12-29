@@ -1,7 +1,8 @@
 import { type Locator, type Page } from '@playwright/test'; 
 
 export class ChatPage {
-    readonly page: Page;
+  readonly page: Page;
+  readonly wordmark: Locator;
   readonly brand: Locator;
   readonly githubLink: Locator;
   readonly rawLogButton: Locator;
@@ -10,9 +11,12 @@ export class ChatPage {
   readonly welcomeHint: Locator;
   readonly sampleQuestionButtons: Locator;
   readonly messageInput: Locator;
+  readonly messagePlaceholder: Locator;
   readonly sendButton: Locator;
   readonly stopButton: Locator;
   readonly newChatButton: Locator;
+  readonly adminButton: Locator;
+  readonly searchLabel: Locator;
   readonly searchInput: Locator;
   readonly emptySearch: Locator;
   readonly selectSessionsButton: Locator;
@@ -38,6 +42,7 @@ export class ChatPage {
 
     constructor(page: Page) {
         this.page = page;
+        this.wordmark = page.getByText("RAGENT");
         this.brand = page.getByText("智能体");
         this.githubLink = page.getByRole("link", { name: "打开 GitHub 仓库" });
         this.rawLogButton = page.getByRole("button", { name: "{ } 原始帧" });
@@ -46,9 +51,12 @@ export class ChatPage {
         this.welcomeHint = page.getByText("试试这些");
         this.sampleQuestionButtons = page.locator(".agent-empty-chip");
         this.messageInput = page.getByRole("textbox", { name: "消息" });
+        this.messagePlaceholder = page.getByPlaceholder("给 RagentAI 发送消息");
         this.sendButton = page.getByRole("button", { name: "发送" });
         this.stopButton = page.getByRole("button", { name: "停止生成" });
         this.newChatButton = page.getByRole("button", { name: "新建会话 从空白开始" });
+        this.adminButton = page.getByRole("button", { name: "管理后台" });
+        this.searchLabel = page.getByText("搜索会话", { exact: true });
         this.searchInput = page.getByRole("textbox", { name: "搜索会话" });
         this.emptySearch = page.getByText("无匹配会话");
         this.selectSessionsButton = page.getByRole("button", { name: "选择" });
@@ -167,6 +175,10 @@ export class ChatPage {
         await this.confirmCancelButton.click();
       }
     
+      async openAdmin() {
+        await this.adminButton.click();
+      }
+
       async logout() {
         await this.userMenuButton.click();
         await this.logoutMenuItem.click();
