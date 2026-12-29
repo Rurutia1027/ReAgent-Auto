@@ -1,6 +1,6 @@
 import { test, type Page } from "@playwright/test";
 
-import { e2eCredentials } from "../../src/helpers/env";
+import { e2eCredentials } from "../../../../src/helpers/env";
 
 async function login(page: Page) {
   const { username, password } = e2eCredentials();

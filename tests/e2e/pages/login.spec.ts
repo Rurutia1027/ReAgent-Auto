@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
-import { e2eCredentials } from "../../src/helpers/env";
-import { LoginPage } from "../../src/pages/login.page";
+import { e2eCredentials } from "../../../src/helpers/env";
+import { LoginPage } from "../../../src/pages/login.page";
 
 test.describe("Login critical flow", () => {
   test("redirects unauthenticated users from chat to login", async ({ page }) => {
