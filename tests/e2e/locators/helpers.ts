@@ -1,6 +1,6 @@
 import { type Locator, type Page } from "@playwright/test";
 
-import { apiBaseURL, e2eCredentials } from "../../../../src/helpers/env";
+import { apiBaseURL, e2eCredentials } from "../../../src/helpers/env";
 
 export async function loginAsAdmin(page: Page) {
   const { username, password } = e2eCredentials();

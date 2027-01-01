@@ -4,13 +4,17 @@
     "version": "0.1.0",
     "description": "Playwright end-to-end tests for the Ragent frontend",
     "scripts": {
-      "test": "playwright test",
-      "typecheck": "tsc --noEmit"
+        "test": "playwright test",
+        "typecheck": "tsc --noEmit"
     },
     "devDependencies": {
-      "@playwright/test": "^1.57.0",
-      "@types/node": "^22.5.5",
-      "typescript": "^5.5.4"
+        "@playwright/test": "^1.57.0",
+        "@types/node": "^22.5.5",
+        "@types/pg": "^8.23.1",
+        "typescript": "^5.5.4"
+    },
+    "dependencies": {
+        "pg": "^8.23.1",
+        "redis": "^6.4.0"
     }
 }
-  
